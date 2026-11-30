@@ -11,7 +11,7 @@ import rdflib
 
 from . import dqv
 from .checks.metadata import check_owl_declaration, check_owl_imports
-from .checks.namespaces import check_undefined_terms
+from .checks.namespaces import check_undefined_terms, check_untyped_class
 from .config import config_kwargs, describe_configuration
 from .model import (body_key, CheckResult, Config, outcome_key, QAResult, records_key,
                     skipped_key)
@@ -96,6 +96,8 @@ def run_qa(graph: rdflib.Graph, verbose: bool = False, files_processed: list | N
                     kwargs["ignore_imports"] = ignore_imports
                 if skip_object_of is not None:
                     kwargs["skip_object_of"] = skip_object_of
+            if func is check_untyped_class:
+                kwargs["instance_data"] = exclusions
             if func in TYPE_EXCLUDABLE_CHECKS and exclude_types:
                 kwargs["exclude_types"] = exclude_types
             metrics, violations, num_violations = func(
