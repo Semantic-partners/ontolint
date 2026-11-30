@@ -19,7 +19,7 @@ from ..terms import expand_curie, get_namespace, iri_key, ontology_iris
 _CONTAINER_MEMBERSHIP = re.compile(re.escape(str(rdflib.RDF)) + r'_[1-9][0-9]*')
 
 
-def check_untyped_class(in_metrics, graph, check, status, verbose, exclude_types=None):
+def check_untyped_class(in_metrics, graph, check, status, verbose, exclude_types=None, instance_data=None):
     """
     QA test counting classes in the current namespace without owl:Class or rdfs:Class declaration
     
@@ -30,6 +30,7 @@ def check_untyped_class(in_metrics, graph, check, status, verbose, exclude_types
         status (int): Number of violations before the check.
         verbose (bool): Logical flag for printing additional information.
         exclude_types (list): Type IRIs whose instances are skipped by this check.
+        instance_data (rdflib.Graph): The RDF graph with instance data to use for this check.
     
     Returns:
         metrics (dict): Number of violations for various ontology metrics.
@@ -38,6 +39,14 @@ def check_untyped_class(in_metrics, graph, check, status, verbose, exclude_types
     """
     metrics = {}
     violations = {}
+    if instance_data is not None and len(instance_data) > 0:
+        # Add the CLI's dataset and graph's instance data in a new graph.
+        merged = rdflib.Graph()
+        for triple in graph.triples((None, None, None)):
+            merged.add(triple)
+        for triple in instance_data:
+            merged.add(triple)
+        graph = merged
     results = exec_sparql(graph, 'untyped_class', exclude_types)
     metrics[check] = 0 # 'untypedClasses'
     violations[check] = ""
