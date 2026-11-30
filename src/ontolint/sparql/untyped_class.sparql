@@ -14,11 +14,11 @@ WHERE {
   UNION
   { ?s rdfs:subClassOf ?c . }
   UNION
-  { 
+  {
     # Class-valued lists still require class declarations; other lists allow any type.
     ?s rdf:first ?c .
     FILTER (
-      NOT EXISTS { ?c a ?anytype } ||
+      NOT EXISTS { ?c a ?anyType } ||
       EXISTS {
         {
           VALUES ?operator { owl:unionOf owl:intersectionOf owl:disjointUnionOf }
