@@ -302,13 +302,15 @@
 <urn:ontolint:measurement-undefined-terms-91ba2001> a dqv:QualityMeasurement ;
     dqv:computedOn <https://example.org/reporters#> ;
     dqv:isMeasurementOf <urn:ontolint:metric-undefined-terms> ;
-    dqv:value 5 ;
+    dqv:value 7 ;
     olq:conforms false ;
     olq:severity sh:Violation ;
     olq:violation <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-6090e5ee>,
         <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-6b87a9a0>,
+        <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-8bbf4b81>,
         <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-adb29ec0>,
         <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-c55686e9>,
+        <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-d4326e73>,
         <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-fe47b7f4> .
 
 <urn:ontolint:measurement-unresolvable-imports-2e618226> a dqv:QualityMeasurement ;
@@ -322,10 +324,11 @@
 <urn:ontolint:measurement-untyped-classes-12ff028f> a dqv:QualityMeasurement ;
     dqv:computedOn <https://example.org/reporters#> ;
     dqv:isMeasurementOf <urn:ontolint:metric-untyped-classes> ;
-    dqv:value 1 ;
+    dqv:value 2 ;
     olq:conforms false ;
     olq:severity sh:Violation ;
-    olq:violation <urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-6815713e> .
+    olq:violation <urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-6815713e>,
+        <urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-c20e4230> .
 
 <urn:ontolint:measurement-untyped-properties-c3c3213d> a dqv:QualityMeasurement ;
     dqv:computedOn <https://example.org/reporters#> ;
@@ -1023,6 +1026,11 @@
     sh:resultSeverity sh:Violation ;
     sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
 
+<urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-8bbf4b81> a sh:ValidationResult ;
+    sh:focusNode <https://example.org/reporters#Fido> ;
+    sh:resultSeverity sh:Violation ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
+
 <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-adb29ec0> a sh:ValidationResult ;
     sh:focusNode <https://example.invalid/upstream> ;
     sh:resultMessage "namespace https://example.invalid/ could not be fetched" ;
@@ -1032,6 +1040,11 @@
 <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-c55686e9> a sh:ValidationResult ;
     sh:focusNode <https://example.org/fragment#Worker> ;
     sh:resultMessage "namespace https://example.org/fragment# could not be fetched" ;
+    sh:resultSeverity sh:Violation ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
+
+<urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-d4326e73> a sh:ValidationResult ;
+    sh:focusNode <https://example.org/reporters#Rex> ;
     sh:resultSeverity sh:Violation ;
     sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
 
@@ -1049,6 +1062,11 @@
 
 <urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-6815713e> a sh:ValidationResult ;
     sh:focusNode <https://example.org/reporters#Habitat> ;
+    sh:resultSeverity sh:Violation ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
+
+<urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-c20e4230> a sh:ValidationResult ;
+    sh:focusNode <https://example.org/reporters#Rex> ;
     sh:resultSeverity sh:Violation ;
     sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
 
