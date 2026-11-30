@@ -410,16 +410,17 @@ def test_untyped_class_fails_on_concept_in_class_list(make_graph):
 
 
 def test_untyped_class_fails_on_untyped_member_past_class_list_head(make_graph):
-    g = make_graph("""
-    : a owl:Ontology .
-    :Fur a owl:Class .
-    :Quill a owl:Class .
-    :Hide a skos:Concept .
-    [] a owl:AllDisjointClasses ; owl:members ( :Fur :Quill :Undeclared ) .
-    """)
-    check = run_qa(g).get("Untyped Classes")
-    (violation,) = check.violations
-    assert str(violation.resource) == "http://example.org#Undeclared"
+     for member in ("Undeclared", "Hide"):
+        g = make_graph(f"""
+        : a owl:Ontology .
+        :Fur a owl:Class .
+        :Quill a owl:Class .
+        :Hide a skos:Concept .
+        [] a owl:AllDisjointClasses ; owl:members ( :Fur :Quill :{member} ) .
+        """)
+        check = run_qa(g).get("Untyped Classes")
+        (violation,) = check.violations
+        assert str(violation.resource) == f"http://example.org#{member}"
 
 
 def test_untyped_class_judges_each_list_by_its_own_kind(make_graph):
@@ -429,6 +430,11 @@ def test_untyped_class_judges_each_list_by_its_own_kind(make_graph):
     :hasCoat a owl:ObjectProperty .
     :Hide a skos:Concept .
     :Coat a owl:Class ; owl:unionOf ( :Fur :Hide ) .
+    :CoatShape a sh:PropertyShape ;
+         sh:path :hasCoat ;
+         sh:in ( :On :Off ) .
+     :On a skos:Concept .
+     :Off a skos:Concept .
     """)
     check = run_qa(g).get("Untyped Classes")
     (violation,) = check.violations
