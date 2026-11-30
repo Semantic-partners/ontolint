@@ -297,6 +297,150 @@ def test_untyped_class_exclude_types_still_reports_real_untyped_class(make_graph
     assert "standIn1" not in check.elements
 
 
+def test_untyped_class_allows_legit_list(make_graph):
+    g = make_graph("""
+    : a owl:Ontology .
+    :DeclaredClass a owl:Class .
+    :hasFur a owl:ObjectProperty ;
+    rdfs:range [
+		a owl:Class ;
+		owl:unionOf ( :Fur :Quill rdfs:Literal ) ;
+	] .
+    :Fur a owl:Class .
+    :Quill a owl:Class .
+    """)
+    assert run_qa(g).get("Untyped Classes").passed
+
+
+def test_untyped_class_catches_list(make_graph):
+    g = make_graph("""
+    : a owl:Ontology .
+    :DeclaredClass a owl:Class .
+    :hasFur a owl:ObjectProperty ;
+    rdfs:range [
+		a owl:Class ;
+		owl:unionOf ( :Fur :Quill rdfs:Literal ) ;
+	] .
+    :Fur a owl:Class .
+    """)
+    assert not run_qa(g).get("Untyped Classes").passed
+
+
+def test_untyped_class_fails_on_invalid_owl_union(make_graph):
+    g = make_graph("""
+    : a owl:Ontology .
+    :DeclaredClass a owl:Class .
+    :hasFur a owl:ObjectProperty ;
+    rdfs:range [
+        a owl:Class ;
+        owl:unionOf ( :Fur :Quill rdfs:Literal ) ;
+    ] .
+    :Fur a owl:Class .
+    :Quill a skos:Concept .
+    """)
+    assert not run_qa(g).get("Untyped Classes").passed
+
+
+def test_untyped_class_pass_on_other_list(make_graph):
+    g = make_graph("""
+    : a owl:Ontology .
+    :DeclaredClass a owl:Class .
+    :hasFur a owl:ObjectProperty .
+    :FurShape a sh:PropertyShape ;
+        sh:path :hasFur ;
+        sh:in ( :Fur :Quill ) ;
+        sh:severity sh:Warning .
+    :Fur a skos:Concept .
+    :Quill a skos:Concept .
+    """)
+    assert run_qa(g).get("Untyped Classes").passed
+
+
+def test_untyped_class_fails_on_other_list(make_graph):
+    g = make_graph("""
+    : a owl:Ontology .
+    :DeclaredClass a owl:Class .
+    :hasFur a owl:ObjectProperty .
+    :FurShape a sh:PropertyShape ;
+        sh:path :hasFur ;
+        sh:in ( :Fur :Quill ) ;
+        sh:severity sh:Warning .
+    :Fur a skos:Concept .
+    """)
+    assert not run_qa(g).get("Untyped Classes").passed
+
+
+def test_untyped_class_pass_on_other_list_instance(make_graph):
+    g = make_graph("""
+    : a owl:Ontology .
+    :hasFur a owl:ObjectProperty .
+    :FurShape a sh:PropertyShape ;
+        sh:path :hasFur ;
+        sh:in ( :Fur :RedFur ) ;
+        sh:severity sh:Warning .
+    :Fur a owl:Class .
+    :RedFur a :Fur .
+    """)
+    assert run_qa(g).get("Untyped Classes").passed
+
+
+def test_untyped_class_passes_class_list_of_declared_classes(make_graph):
+    g = make_graph("""
+    : a owl:Ontology .
+    :Fur a owl:Class .
+    :Quill a owl:Class .
+    :Hide a skos:Concept .
+    :Coat a owl:Class ; owl:unionOf ( :Fur :Quill ) .
+    """)
+    assert run_qa(g).get("Untyped Classes").passed
+
+
+def test_untyped_class_fails_on_concept_in_class_list(make_graph):
+    g = make_graph("""
+    : a owl:Ontology .
+    :Fur a owl:Class .
+    :Quill a owl:Class .
+    :Hide a skos:Concept .
+    :Coat a owl:Class ; owl:intersectionOf ( :Fur :Quill :Hide ) .
+    """)
+    check = run_qa(g).get("Untyped Classes")
+    (violation,) = check.violations
+    assert not check.passed
+    assert str(violation.resource) == "http://example.org#Hide"
+
+
+def test_untyped_class_fails_on_untyped_member_past_class_list_head(make_graph):
+     for member in ("Undeclared", "Hide"):
+        g = make_graph(f"""
+        : a owl:Ontology .
+        :Fur a owl:Class .
+        :Quill a owl:Class .
+        :Hide a skos:Concept .
+        [] a owl:AllDisjointClasses ; owl:members ( :Fur :Quill :{member} ) .
+        """)
+        check = run_qa(g).get("Untyped Classes")
+        (violation,) = check.violations
+        assert str(violation.resource) == f"http://example.org#{member}"
+
+
+def test_untyped_class_judges_each_list_by_its_own_kind(make_graph):
+    g = make_graph("""
+    : a owl:Ontology .
+    :Fur a owl:Class .
+    :hasCoat a owl:ObjectProperty .
+    :Hide a skos:Concept .
+    :Coat a owl:Class ; owl:unionOf ( :Fur :Hide ) .
+    :CoatShape a sh:PropertyShape ;
+         sh:path :hasCoat ;
+         sh:in ( :On :Off ) .
+     :On a skos:Concept .
+     :Off a skos:Concept .
+    """)
+    check = run_qa(g).get("Untyped Classes")
+    (violation,) = check.violations
+    assert str(violation.resource) == "http://example.org#Hide"
+
+
 def test_exclude_types_applies_to_other_class_checks(make_graph):
     # A stand-in that is also typed as a class, with no label/comment and no connections.
     g = make_graph("""

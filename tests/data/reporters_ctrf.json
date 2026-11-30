@@ -35,8 +35,8 @@
                 "name": "Undefined terms",
                 "status": "failed",
                 "failure": {
-                    "violations": 2,
-                    "elements": "https://example.invalid/upstream (fetch failure),<br> https://example.org/reporters#namingProperty"
+                    "violations": 4,
+                    "elements": "https://example.invalid/upstream (fetch failure),<br> https://example.org/reporters#Fido,<br> https://example.org/reporters#Rex,<br> https://example.org/reporters#namingProperty"
                 }
             },
             {
@@ -179,8 +179,8 @@
                 "name": "Untyped Classes",
                 "status": "failed",
                 "failure": {
-                    "violations": 1,
-                    "elements": "https://example.org/reporters#Habitat"
+                    "violations": 2,
+                    "elements": "https://example.org/reporters#Habitat,<br> https://example.org/reporters#Rex"
                 }
             },
             {

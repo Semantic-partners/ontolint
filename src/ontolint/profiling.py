@@ -195,7 +195,8 @@ def exclude_instance_data(graph):
         count (int): The number of instance subjects found.
     """
 
-    instances = exec_sparql(graph, 'return_instances')
+    # A CONSTRUCT query returns an rdflib Result, not a Graph.
+    instances = exec_sparql(graph, 'return_instances').graph
     subjects = {s for s, _, _ in instances}
 
     return instances, len(subjects)

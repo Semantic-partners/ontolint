@@ -3,11 +3,11 @@
 
 RDF/OWL classes: 9
 RDF/OWL properties: 11
-Instance data: 1
+Instance data: 2
 SHACL Node Shapes: 4
-SHACL Property Shapes: 4
+SHACL Property Shapes: 5
 Local classes in Node Shapes: 4
-Local properties in Property Shapes: 4
+Local properties in Property Shapes: 5
 Deprecated classes: 1
 Deprecated properties: 0
 External vocabularies declared: 6
@@ -64,8 +64,10 @@ VIOLATION - Found 1 unresolvable or empty import(s):
 --------------------
 
 Check 5: Undefined terms.
-VIOLATION - Found 2 term(s) used but not defined locally or in their vocabulary (bundled, local or fetched):
+VIOLATION - Found 4 term(s) used but not defined locally or in their vocabulary (bundled, local or fetched):
  - https://example.invalid/upstream (fetch failure)
+ - https://example.org/reporters#Fido
+ - https://example.org/reporters#Rex
  - https://example.org/reporters#namingProperty
 
 > **Remote namespace activity** — 7 checked:
@@ -200,8 +202,9 @@ VIOLATION - Found 2 classes involved in subclass cycles:
 --------------------
 
 Check 23: Untyped Classes.
-VIOLATION - Found 1 classes without `owl:Class` or `rdfs:Class` declaration:
+VIOLATION - Found 2 classes without `owl:Class` or `rdfs:Class` declaration:
  - https://example.org/reporters#Habitat
+ - https://example.org/reporters#Rex
 
 --------------------
 
@@ -220,9 +223,9 @@ VIOLATION - Found 1 resources defined using an external vocabulary prefix:
 ## Profiling Metrics
 | Name | Number of triples | Class count | Property count | NodeShape count | PropertyShape count | Local classes in NodeShape | Local properties in PropertyShape | Deprecated Class count | Deprecated Property count | Vocabularies used | Ontologies Imported | Hierarchy depth | Ave branching factor | Cardinality restrictions |
 |--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|
-| https://example.org/reporters# | 130 | 9 | 11 | 4 | 4 | 4 | 4 | 1 | 0 | 6 | 1 | N/A | 2.333 | 0 |
+| https://example.org/reporters# | 141 | 9 | 11 | 4 | 5 | 4 | 5 | 1 | 0 | 6 | 1 | N/A | 2.333 | 0 |
 
 ## Quality Assurance Metrics
 | Name | Ontology not declared | Multiple ontologies in one file | Ontology without description | Unresolvable Imports | Undefined Terms | Class without label | Property without label | NodeShapes without label | PropertyShape without label | Class without description | Property without description | NodeShapes without description | PropertyShape without description | Non-Unique Class Labels | Non-Unique Property Labels | Non-Unique NodeShape Labels | Non-Unique PropertyShape Labels | Isolated Classes | Property without domain | Property without range | Non-Unique Identifiers | Subclass Cycles | Untyped Classes | Untyped Properties | Namespace hijacking |
 |--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|
-| https://example.org/reporters# | 0 | 0 | 0 | 1 | 2 | 0.111 | 0.091 | 0.250 | 0.250 | 0.111 | 0.091 | 0.250 | 0.250 | 0.111 | 0.091 | 0.250 | 0.250 | 0.111 | 0.091 | 0.091 | 1 | 2 | 1 | 1 | 1 |
+| https://example.org/reporters# | 0 | 0 | 0 | 1 | 4 | 0.111 | 0.091 | 0.250 | 0.200 | 0.111 | 0.091 | 0.250 | 0.200 | 0.111 | 0.091 | 0.250 | 0.200 | 0.111 | 0.091 | 0.091 | 1 | 2 | 2 | 1 | 1 |

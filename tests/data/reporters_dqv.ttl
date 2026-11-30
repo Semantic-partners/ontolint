@@ -289,11 +289,13 @@
 <urn:ontolint:measurement-undefined-terms-2f09e312> a dqv:QualityMeasurement ;
     dqv:computedOn <https://example.org/reporters#> ;
     dqv:isMeasurementOf <urn:ontolint:metric-undefined-terms> ;
-    dqv:value 2 ;
+    dqv:value 4 ;
     olq:conforms false ;
     olq:severity sh:Violation ;
     olq:violation <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-0c0dc1dd>,
-        <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-46767808> .
+        <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-0fd5d3f1>,
+        <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-46767808>,
+        <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-aeb2cbf1> .
 
 <urn:ontolint:measurement-unresolvable-imports-8cf323af> a dqv:QualityMeasurement ;
     dqv:computedOn <https://example.org/reporters#> ;
@@ -306,10 +308,11 @@
 <urn:ontolint:measurement-untyped-classes-b96bcc69> a dqv:QualityMeasurement ;
     dqv:computedOn <https://example.org/reporters#> ;
     dqv:isMeasurementOf <urn:ontolint:metric-untyped-classes> ;
-    dqv:value 1 ;
+    dqv:value 2 ;
     olq:conforms false ;
     olq:severity sh:Violation ;
-    olq:violation <urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-43005233> .
+    olq:violation <urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-43005233>,
+        <urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-d9e7d5ea> .
 
 <urn:ontolint:measurement-untyped-properties-a1940f8a> a dqv:QualityMeasurement ;
     dqv:computedOn <https://example.org/reporters#> ;
@@ -983,8 +986,18 @@
     sh:resultSeverity sh:Violation ;
     sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
 
+<urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-0fd5d3f1> a sh:ValidationResult ;
+    sh:focusNode <https://example.org/reporters#Rex> ;
+    sh:resultSeverity sh:Violation ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
+
 <urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-46767808> a sh:ValidationResult ;
     sh:focusNode <https://example.org/reporters#namingProperty> ;
+    sh:resultSeverity sh:Violation ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
+
+<urn:ontolint:violation-urn-ontolint-measurement-undefined-terms-aeb2cbf1> a sh:ValidationResult ;
+    sh:focusNode <https://example.org/reporters#Fido> ;
     sh:resultSeverity sh:Violation ;
     sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
 
@@ -997,6 +1010,11 @@
 
 <urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-43005233> a sh:ValidationResult ;
     sh:focusNode <https://example.org/reporters#Habitat> ;
+    sh:resultSeverity sh:Violation ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
+
+<urn:ontolint:violation-urn-ontolint-measurement-untyped-classes-d9e7d5ea> a sh:ValidationResult ;
+    sh:focusNode <https://example.org/reporters#Rex> ;
     sh:resultSeverity sh:Violation ;
     sh:sourceConstraintComponent sh:SPARQLConstraintComponent .
 

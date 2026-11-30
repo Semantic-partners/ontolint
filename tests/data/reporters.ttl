@@ -215,3 +215,13 @@ skos:editorialNote a owl:AnnotationProperty ;
     rdfs:label "Name shape" ;
     rdfs:comment "Shares a label with :animalNameShape." ;
     sh:path :hasName .
+
+# Untyped resource: :Rex not a class or instance.
+:NameShape a sh:PropertyShape ;
+    rdfs:label "Pet Name shape" ;
+    rdfs:comment "Relates an animal to its name." ;
+    sh:path :hasName ;
+    sh:in ( :Fido :Rex ) ;
+    sh:severity sh:Warning .
+
+:Fido a :Dog .
